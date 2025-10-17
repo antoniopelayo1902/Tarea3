@@ -1,0 +1,120 @@
+<div class="container">
+    <div class="form-wrapper">
+      <h1>Registro de Usuario</h1>
+      
+      <form [formGroup]="registroForm" (ngSubmit)="onSubmit()" novalidate>
+        
+        <!-- Campo Nombre -->
+        <div class="form-group">
+          <label for="nombre">Nombre <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nombre"
+            formControlName="nombre"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('nombre')"
+            placeholder="Ingresa tu nombre completo"
+          />
+          <div class="error-message" *ngIf="isFieldInvalid('nombre')">
+            {{ getErrorMessage('nombre') }}
+          </div>
+        </div>
+  
+        <!-- Campo Correo Electrónico -->
+        <div class="form-group">
+          <label for="correo">Correo Electrónico <span class="required">*</span></label>
+          <input
+            type="email"
+            id="correo"
+            formControlName="correo"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('correo')"
+            placeholder="ejemplo@correo.com"
+          />
+          <div class="error-message" *ngIf="isFieldInvalid('correo')">
+            {{ getErrorMessage('correo') }}
+          </div>
+        </div>
+  
+        <!-- Campo Edad -->
+        <div class="form-group">
+          <label for="edad">Edad <span class="required">*</span></label>
+          <input
+            type="number"
+            id="edad"
+            formControlName="edad"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('edad')"
+            placeholder="Debe ser mayor de 18 años"
+            min="18"
+          />
+          <div class="error-message" *ngIf="isFieldInvalid('edad')">
+            {{ getErrorMessage('edad') }}
+          </div>
+        </div>
+  
+        <!-- Campo Contraseña -->
+        <div class="form-group">
+          <label for="password">Contraseña <span class="required">*</span></label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('password')"
+            placeholder="Mínimo 8 caracteres"
+          />
+          <div class="error-message" *ngIf="isFieldInvalid('password')">
+            {{ getErrorMessage('password') }}
+          </div>
+        </div>
+  
+        <!-- Campo Confirmar Contraseña -->
+        <div class="form-group">
+          <label for="confirmarPassword">Confirmar Contraseña <span class="required">*</span></label>
+          <input
+            type="password"
+            id="confirmarPassword"
+            formControlName="confirmarPassword"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('confirmarPassword')"
+            placeholder="Repite tu contraseña"
+          />
+          <div class="error-message" *ngIf="isFieldInvalid('confirmarPassword')">
+            {{ getErrorMessage('confirmarPassword') }}
+          </div>
+        </div>
+  
+        <!-- Checkbox Términos y Condiciones -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              id="aceptarTerminos"
+              formControlName="aceptarTerminos"
+            />
+            <span>Acepto los términos y condiciones <span class="required">*</span></span>
+          </label>
+          <div class="error-message" *ngIf="isFieldInvalid('aceptarTerminos')">
+            {{ getErrorMessage('aceptarTerminos') }}
+          </div>
+        </div>
+  
+        <!-- Botón Submit -->
+        <div class="form-group">
+          <button
+            type="submit"
+            class="btn-submit"
+            [disabled]="registroForm.invalid"
+          >
+            Registrarse
+          </button>
+        </div>
+  
+        <!-- Información de estado del formulario (opcional, para desarrollo) -->
+        <div class="form-status" *ngIf="submitted && registroForm.invalid">
+          <p class="warning">Por favor, completa todos los campos correctamente.</p>
+        </div>
+      </form>
+    </div>
+  </div>

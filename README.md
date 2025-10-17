@@ -1,59 +1,108 @@
-# Tarea3
+# Tarea 3 - Formulario de Registro con Formularios Reactivos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.17.
+Este proyecto implementa un formulario de registro de usuario utilizando Formularios Reactivos de Angular.
 
-## Development server
+## Características
 
-To start a local development server, run:
+- Formulario visible en la ruta `/registro`
+- alidaciones en todos los campos
+- Botón de envío deshabilitado cuando el formulario es inválido
+- Validación adicional en el handler del submit
+- Validador personalizado para verificar que las contraseñas coincidan
+- Mensajes de error descriptivos
+- Diseño responsive y moderno
+
+## Requisitos Previos
+
+- Node.js (versión 18 o superior)
+- Angular CLI (versión 17 o superior)
+
+## Instalación
+
+1. Clona el repositorio:
+```bash
+git clone [URL_DE_TU_REPOSITORIO]
+cd tarea3
+```
+
+2. Instala las dependencias:
+```bash
+npm install
+```
+
+## Ejecución
+
+Para ejecutar el proyecto en modo desarrollo:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La aplicación estará disponible en `http://localhost:4200/registro`
 
-## Code scaffolding
+## Validaciones Implementadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Campos del Formulario
 
-```bash
-ng generate component component-name
+1. **Nombre del usuario**
+   - Requerido
+   - Mínimo 2 caracteres
+
+2. **Correo electrónico**
+   - Requerido
+   - Formato de correo válido
+
+3. **Edad**
+   - Requerido
+   - Mínimo valor de 18 (mayor de edad)
+
+4. **Contraseña**
+   - Requerido
+   - Mínimo 8 caracteres
+
+5. **Confirmar contraseña**
+   - Requerido
+   - Debe coincidir con la contraseña
+
+6. **Aceptar términos y condiciones**
+   - Debe estar seleccionado
+
+### Validación de Contraseñas
+
+Se implementó un validador personalizado a nivel de formulario que verifica que ambas contraseñas coincidan.
+
+### Validación en el Submit
+
+El método `onSubmit()` incluye una validación adicional que previene el envío del formulario incluso si el botón es habilitado manualmente desde las herramientas del desarrollador.
+
+## Estructura del Proyecto
+
+```
+tarea3/
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   │   └── registro/
+│   │   │       ├── registro.component.ts
+│   │   │       ├── registro.component.html
+│   │   │       └── registro.component.css
+│   │   ├── app.component.ts
+│   │   └── app.routes.ts
+│   └── ...
+└── ...
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Tecnologías Utilizadas
 
-```bash
-ng generate --help
-```
+- Angular 17+
+- Reactive Forms
+- TypeScript
+- CSS3
 
-## Building
+## Autor
 
-To build the project run:
+[Tu Nombre]
 
-```bash
-ng build
-```
+## Licencia
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Este proyecto fue creado como parte de una tarea académica.
